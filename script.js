@@ -1,228 +1,463 @@
-// ==========================================
-// HERO BACKGROUND SLIDER
-// ==========================================
+// ==============================
+// DATA
+// ==============================
 
-const hero = document.querySelector(".hero");
-
-const heroImages = [
-
-"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80",
-
-"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80",
-
-"https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1600&q=80"
-
-];
-
-let current = 0;
-
-setInterval(function(){
-
-current++;
-
-if(current >= heroImages.length){
-
-current = 0;
-
-}
-
-hero.style.backgroundImage = `url(${heroImages[current]})`;
-
-},5000);
+let destinations = JSON.parse(localStorage.getItem("destinations")) || [];
+let schedules = JSON.parse(localStorage.getItem("schedules")) || [];
+let budgets = JSON.parse(localStorage.getItem("budgets")) || [];
+let checklist = JSON.parse(localStorage.getItem("checklist")) || [];
 
 
-// ==========================================
-// SCROLL TO MENU
-// ==========================================
+// ==============================
+// DESTINATION
+// ==============================
 
-const heroButton = document.querySelector(".hero-content button");
+function addDestination(){
 
-heroButton.addEventListener("click",function(){
+    const name=document.getElementById("destinationName").value;
+    const date=document.getElementById("destinationDate").value;
+    const day=document.getElementById("destinationDay").value;
 
-document.querySelector("#menu").scrollIntoView({
+    if(name=="" || date=="" || day==""){
+        alert("Lengkapi data!");
+        return;
+    }
 
-behavior:"smooth"
+    destinations.push({
+        name,
+        date,
+        day
+    });
 
-});
+    saveData();
 
-});
+    document.getElementById("destinationName").value="";
+    document.getElementById("destinationDate").value="";
+    document.getElementById("destinationDay").value="";
 
-
-// ==========================================
-// ORDER BUTTON
-// ==========================================
-
-const orderButtons = document.querySelectorAll(".card button");
-
-orderButtons.forEach(function(button){
-
-button.addEventListener("click",function(){
-
-alert("☕ Terima kasih!\nPesanan Anda berhasil ditambahkan.");
-
-});
-
-});
-
-
-// ==========================================
-// CONTACT FORM
-// ==========================================
-
-const form = document.querySelector("form");
-
-form.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-alert("📩 Terima kasih!\nPesan Anda berhasil dikirim.");
-
-form.reset();
-
-});
-
-
-// ==========================================
-// HEADER SCROLL
-// ==========================================
-
-const header = document.querySelector("header");
-
-window.addEventListener("scroll",function(){
-
-if(window.scrollY > 50){
-
-header.style.background = "#3e2723";
-
-}else{
-
-header.style.background = "rgba(0,0,0,.75)";
+    renderDestination();
 
 }
 
-});
+function renderDestination(){
 
+    let html="";
 
-// ==========================================
-// IMAGE GALLERY ZOOM
-// ==========================================
+    destinations.forEach((item,index)=>{
 
-const galleryImages = document.querySelectorAll(".gallery img");
+        html += `
+<div>
 
-galleryImages.forEach(function(img){
+    <div>
 
-img.addEventListener("click",function(){
+        <h3>${item.name}</h3>
 
-window.open(img.src,"_blank");
+        <p>📅 ${item.date}</p>
 
-});
+        <p>🗓️ ${item.day} Hari</p>
 
-});
+    </div>
 
+    <button
+    class="delete-btn"
+    onclick="deleteDestination(${index})">
 
-// ==========================================
-// BACK TO TOP BUTTON
-// ==========================================
+    Hapus
 
-const topBtn = document.createElement("button");
+    </button>
 
-topBtn.innerHTML = "↑";
+</div>
+`;
 
-document.body.appendChild(topBtn);
+    });
 
-topBtn.style.position="fixed";
-topBtn.style.right="25px";
-topBtn.style.bottom="25px";
-topBtn.style.width="50px";
-topBtn.style.height="50px";
-topBtn.style.borderRadius="50%";
-topBtn.style.border="none";
-topBtn.style.background="#6f4e37";
-topBtn.style.color="white";
-topBtn.style.fontSize="22px";
-topBtn.style.cursor="pointer";
-topBtn.style.display="none";
-topBtn.style.boxShadow="0 5px 15px rgba(0,0,0,.3)";
-topBtn.style.zIndex="999";
+    document.getElementById("destinationList").innerHTML=html;
 
-window.addEventListener("scroll",function(){
-
-if(window.scrollY > 400){
-
-topBtn.style.display="block";
-
-}else{
-
-topBtn.style.display="none";
+    updateDashboard();
 
 }
 
-});
+function deleteDestination(index){
 
-topBtn.addEventListener("click",function(){
+    destinations.splice(index,1);
 
-window.scrollTo({
+    saveData();
 
-top:0,
-
-behavior:"smooth"
-
-});
-
-});
-
-
-// ==========================================
-// FADE ANIMATION
-// ==========================================
-
-const cards = document.querySelectorAll(".card");
-
-const observer = new IntersectionObserver(entries=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.style.opacity="1";
-entry.target.style.transform="translateY(0px)";
+    renderDestination();
 
 }
 
-});
 
-});
+// ==============================
+// SCHEDULE
+// ==============================
 
-cards.forEach(card=>{
+function addSchedule(){
 
-card.style.opacity="0";
-card.style.transform="translateY(50px)";
-card.style.transition=".6s";
+    const time=document.getElementById("scheduleTime").value;
+    const activity=document.getElementById("scheduleActivity").value;
 
-observer.observe(card);
+    if(time=="" || activity==""){
+        alert("Isi jadwal!");
+        return;
+    }
 
-});
+    schedules.push({
+        time,
+        activity
+    });
+
+    saveData();
+
+    document.getElementById("scheduleTime").value="";
+    document.getElementById("scheduleActivity").value="";
+
+    renderSchedule();
+
+}
+
+function renderSchedule(){
+
+    let html="";
+
+    schedules.forEach((item,index)=>{
+
+        html += `
+<div>
+
+    <div>
+
+        <h3>🕒 ${item.time}</h3>
+
+        <p>📌 ${item.activity}</p>
+
+    </div>
+
+    <button
+    class="delete-btn"
+    onclick="deleteSchedule(${index})">
+
+    Hapus
+
+    </button>
+
+</div>
+`;
+    });
+
+    document.getElementById("scheduleList").innerHTML=html;
+
+    updateDashboard();
+
+}
+
+function deleteSchedule(index){
+
+    schedules.splice(index,1);
+
+    saveData();
+
+    renderSchedule();
+
+}
 
 
-// ==========================================
-// SOCIAL ICON
-// ==========================================
 
-const social = document.querySelectorAll(".social i");
+// ==============================
+// BUDGET
+// ==============================
 
-social.forEach(icon=>{
+function addBudget(){
 
-icon.addEventListener("click",function(){
+    const name=document.getElementById("budgetName").value;
+    const price=document.getElementById("budgetPrice").value;
 
-alert("Menuju halaman media sosial CoffeeTime ☕");
+    if(name=="" || price==""){
+        alert("Lengkapi data!");
+        return;
+    }
 
-});
+    budgets.push({
 
-});
+        name,
+        price:Number(price)
+
+    });
+
+    saveData();
+
+    document.getElementById("budgetName").value="";
+    document.getElementById("budgetPrice").value="";
+
+    renderBudget();
+
+}
+
+function renderBudget(){
+
+    let html="";
+
+    let total=0;
+
+    budgets.forEach((item,index)=>{
+
+        total+=item.price;
+
+        html += `
+<div>
+
+    <div>
+
+        <h3>${item.name}</h3>
+
+        <p>💰 Rp ${item.price.toLocaleString('id-ID')}</p>
+
+    </div>
+
+    <button
+        class="delete-btn"
+        onclick="deleteBudget(${index})">
+
+        Hapus
+
+    </button>
+
+</div>
+`;
+
+    });
+
+    document.getElementById("budgetList").innerHTML=html;
+
+    document.getElementById("budgetTotal").innerHTML=
+    "Rp "+total.toLocaleString();
+
+    updateDashboard();
+
+}
+
+function deleteBudget(index){
+
+    budgets.splice(index,1);
+
+    saveData();
+
+    renderBudget();
+
+}
 
 
-// ==========================================
-// WELCOME MESSAGE
-// ==========================================
 
-console.log("CoffeeTime Website Loaded Successfully ☕");
+// ==============================
+// CHECKLIST
+// ==============================
+
+function addItem(){
+
+    const item=document.getElementById("itemName").value;
+
+    if(item==""){
+        alert("Masukkan barang!");
+        return;
+    }
+
+    checklist.push({
+
+        item,
+        done:false
+
+    });
+
+    saveData();
+
+    document.getElementById("itemName").value="";
+
+    renderChecklist();
+
+}
+
+function renderChecklist(){
+
+    let html="";
+
+    checklist.forEach((data,index)=>{
+
+        html+=`
+
+        <div>
+
+        <label>
+
+        <input
+        type="checkbox"
+
+        ${data.done ? "checked" : ""}
+
+        onchange="toggleItem(${index})">
+
+        ${data.item}
+
+        </label>
+
+        <button
+        class="delete-btn"
+        onclick="deleteItem(${index})">
+
+        Hapus
+
+        </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("checklistList").innerHTML=html;
+
+    updateDashboard();
+
+}
+
+function toggleItem(index){
+
+    checklist[index].done=!checklist[index].done;
+
+    saveData();
+
+}
+
+function deleteItem(index){
+
+    checklist.splice(index,1);
+
+    saveData();
+
+    renderChecklist();
+
+}
+
+
+
+// ==============================
+// NOTES
+// ==============================
+
+const note=document.getElementById("note");
+
+note.value=localStorage.getItem("note") || "";
+
+function saveNote(){
+
+    localStorage.setItem(
+
+        "note",
+        note.value
+
+    );
+
+    alert("Catatan berhasil disimpan.");
+
+}
+
+
+
+// ==============================
+// DASHBOARD
+// ==============================
+
+function updateDashboard(){
+
+    document.getElementById("totalDestination").innerHTML=
+    destinations.length;
+
+    document.getElementById("totalSchedule").innerHTML=
+    schedules.length;
+
+    document.getElementById("totalChecklist").innerHTML=
+    checklist.length;
+
+    let total=0;
+
+    budgets.forEach(item=>{
+
+        total+=item.price;
+
+    });
+
+    document.getElementById("totalBudget").innerHTML=
+    "Rp "+total.toLocaleString();
+
+}
+
+
+
+// ==============================
+// SAVE
+// ==============================
+
+function saveData(){
+
+    localStorage.setItem(
+
+        "destinations",
+
+        JSON.stringify(destinations)
+
+    );
+
+    localStorage.setItem(
+
+        "schedules",
+
+        JSON.stringify(schedules)
+
+    );
+
+    localStorage.setItem(
+
+        "budgets",
+
+        JSON.stringify(budgets)
+
+    );
+
+    localStorage.setItem(
+
+        "checklist",
+
+        JSON.stringify(checklist)
+
+    );
+
+}
+
+
+
+// ==============================
+// DARK MODE
+// ==============================
+
+const darkBtn=document.getElementById("darkMode");
+
+darkBtn.onclick=function(){
+
+    document.body.classList.toggle("dark");
+
+}
+
+
+
+// ==============================
+// LOAD
+// ==============================
+
+renderDestination();
+
+renderSchedule();
+
+renderBudget();
+
+renderChecklist();
+
+updateDashboard();

@@ -1,230 +1,229 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>CoffeeTime</title>
+    <title>Travel Planner</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+    <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 
 <body>
 
-<!-- ================= HEADER ================= -->
-
-<header>
-
-<div class="logo">
-
-<i class="fa-solid fa-mug-hot"></i>
-
-<h2>CoffeeTime</h2>
-
-</div>
+<!-- ================= NAVBAR ================= -->
 
 <nav>
 
-<a href="#home">Home</a>
+    <div class="logo">
+        <i class="fa-solid fa-earth-asia"></i>
+        <h2>Travel Planner</h2>
+    </div>
 
-<a href="#about">About</a>
+    <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#destination">Destinasi</a></li>
+        <li><a href="#schedule">Jadwal</a></li>
+        <li><a href="#budget">Biaya</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+        <li><a href="#notes">Catatan</a></li>
+    </ul>
 
-<a href="#menu">Menu</a>
-
-<a href="#gallery">Gallery</a>
-
-<a href="#contact">Contact</a>
+    <button id="darkMode">
+        <i class="fa-solid fa-moon"></i>
+    </button>
 
 </nav>
 
-<div class="header-btn">
-
-<button>Order Now</button>
-
-</div>
-
-</header>
-
-<!-- ================= HERO ================= -->
-
 <section class="hero" id="home">
 
-<div class="overlay"></div>
+    <div class="hero-text">
 
-<div class="hero-content">
+        <h1>Rencanakan Liburanmu Dengan Mudah</h1>
 
-<h1>Fresh Coffee Everyday</h1>
+        <p>
+            Simpan destinasi impian, atur jadwal perjalanan,
+            hitung estimasi biaya, checklist barang,
+            dan buat catatan perjalanan dalam satu aplikasi.
+        </p>
 
-<p>
+        <a href="#destination">
+            <button>Mulai Sekarang</button>
+        </a>
 
-Nikmati secangkir kopi terbaik dengan cita rasa premium yang dibuat dari biji kopi pilihan.
+    </div>
 
-</p>
+    <div class="hero-image">
 
-<button>Lihat Menu</button>
+        <img src="images/hero.jpg" alt="Travel">
+
+    </div>
+
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="dashboard">
+
+<div class="card">
+<h2 id="totalDestination">0</h2>
+<p>Destinasi</p>
+</div>
+
+<div class="card">
+<h2 id="totalBudget">Rp0</h2>
+<p>Total Biaya</p>
+</div>
+
+<div class="card">
+<h2 id="totalChecklist">0</h2>
+<p>Checklist</p>
+</div>
+
+<div class="card">
+<h2 id="totalSchedule">0</h2>
+<p>Jadwal</p>
+</div>
+
+</section>
+
+<!-- ================= DESTINATION ================= -->
+
+<section id="destination">
+
+<h1>Destinasi</h1>
+
+<div class="form">
+
+<input type="text"
+id="destinationName"
+placeholder="Nama Destinasi">
+
+<input type="date"
+id="destinationDate">
+
+<input type="number"
+id="destinationDay"
+placeholder="Durasi (Hari)">
+
+<button onclick="addDestination()">
+Tambah
+</button>
+
+</div>
+
+<div id="destinationList">
 
 </div>
 
 </section>
 
-<!-- ================= ABOUT ================= -->
+<!-- ================= SCHEDULE ================= -->
 
-<section class="about" id="about">
+<section id="schedule">
 
-<div class="about-image">
+<h1>Jadwal Perjalanan</h1>
 
-<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80">
+<div class="form">
+
+<input type="time"
+id="scheduleTime">
+
+<input type="text"
+id="scheduleActivity"
+placeholder="Kegiatan">
+
+<button onclick="addSchedule()">
+Tambah
+</button>
 
 </div>
 
-<div class="about-text">
+<div id="scheduleList"></div>
 
-<h2>Tentang CoffeeTime</h2>
+</section>
 
-<p>
+<!-- ================= BUDGET ================= -->
 
-CoffeeTime merupakan coffee shop modern yang menyajikan berbagai pilihan kopi berkualitas tinggi. Kami menggunakan biji kopi pilihan yang diproses secara profesional sehingga menghasilkan cita rasa yang khas dan aroma yang menggugah selera.
+<section id="budget">
 
-</p>
+<h1>Estimasi Biaya</h1>
 
-<p>
+<div class="form">
 
-Selain kopi, CoffeeTime juga menyediakan berbagai makanan ringan dan dessert yang cocok dinikmati bersama keluarga maupun teman.
+<input
+type="text"
+id="budgetName"
+placeholder="Jenis Pengeluaran">
 
-</p>
+<input
+type="number"
+id="budgetPrice"
+placeholder="Nominal">
+
+<button onclick="addBudget()">
+Tambah
+</button>
+
+</div>
+
+<div id="budgetList"></div>
+
+<h2>Total :
+<span id="budgetTotal">
+Rp0
+</span>
+</h2>
+
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+
+<section id="checklist">
+
+<h1>Checklist Barang</h1>
+
+<div class="form">
+
+<input
+type="text"
+id="itemName"
+placeholder="Nama Barang">
+
+<button onclick="addItem()">
+Tambah
+</button>
+
+</div>
+
+<div id="checklistList">
 
 </div>
 
 </section>
 
-<!-- ================= MENU ================= -->
+<!-- ================= NOTES ================= -->
 
-<section class="menu" id="menu">
+<section id="notes">
 
-<h2>Our Menu</h2>
+<h1>Catatan Perjalanan</h1>
 
-<div class="menu-container">
+<textarea
+id="note"
+placeholder="Tulis catatan perjalananmu di sini..."
+rows="10"></textarea>
 
-<div class="card">
+<br>
 
-<img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80">
-
-<h3>Espresso</h3>
-
-<p>Rp 20.000</p>
-
-<button>Order</button>
-
-</div>
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80">
-
-<h3>Cappuccino</h3>
-
-<p>Rp 28.000</p>
-
-<button>Order</button>
-
-</div>
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80">
-
-<h3>Latte</h3>
-
-<p>Rp 30.000</p>
-
-<button>Order</button>
-
-</div>
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80">
-
-<h3>Mocha</h3>
-
-<p>Rp 32.000</p>
-
-<button>Order</button>
-
-</div>
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=600&q=80">
-
-<h3>Americano</h3>
-
-<p>Rp 24.000</p>
-
-<button>Order</button>
-
-</div>
-
-<div class="card">
-
-<img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80">
-
-<h3>Caramel Macchiato</h3>
-
-<p>Rp 35.000</p>
-
-<button>Order</button>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= GALLERY ================= -->
-
-<section class="gallery" id="gallery">
-
-<h2>Gallery</h2>
-
-<div class="gallery-container">
-
-<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=80">
-
-<img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80">
-
-<img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80">
-
-<img src="https://images.unsplash.com/photo-1513267048331-5611cad62e41?auto=format&fit=crop&w=600&q=80">
-
-</div>
-
-</section>
-
-<!-- ================= CONTACT ================= -->
-
-<section class="contact" id="contact">
-
-<h2>Contact Us</h2>
-
-<form>
-
-<input type="text" placeholder="Nama">
-
-<input type="email" placeholder="Email">
-
-<textarea rows="5" placeholder="Pesan"></textarea>
-
-<button>Kirim</button>
-
-</form>
+<button onclick="saveNote()">
+Simpan Catatan
+</button>
 
 </section>
 
@@ -232,29 +231,9 @@ Selain kopi, CoffeeTime juga menyediakan berbagai makanan ringan dan dessert yan
 
 <footer>
 
-<h3>CoffeeTime</h3>
-
 <p>
 
-Jl. Sudirman No. 100, Pekanbaru
-
-</p>
-
-<div class="social">
-
-<i class="fab fa-facebook"></i>
-
-<i class="fab fa-instagram"></i>
-
-<i class="fab fa-whatsapp"></i>
-
-<i class="fab fa-youtube"></i>
-
-</div>
-
-<p>
-
-© 2026 CoffeeTime. All Rights Reserved.
+© 2026 Travel Planner
 
 </p>
 

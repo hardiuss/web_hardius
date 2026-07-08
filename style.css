@@ -1,40 +1,36 @@
-/* ==========================
-   RESET
-========================== */
-
+/* ===========================
+   GOOGLE FONT
+=========================== */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
     font-family:'Poppins',sans-serif;
-}
-
-html{
     scroll-behavior:smooth;
 }
 
 body{
-    background:#f8f5f2;
+    background:#f5f7fb;
     color:#333;
 }
 
-/* ==========================
-   HEADER
-========================== */
+/* ===========================
+   NAVBAR
+=========================== */
 
-header{
+nav{
     width:100%;
     height:80px;
-    background:rgba(0,0,0,.75);
-    backdrop-filter:blur(10px);
+    background:#fff;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:0 70px;
+    padding:0 8%;
     position:fixed;
     top:0;
     left:0;
-    z-index:999;
+    z-index:1000;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
 }
 
 .logo{
@@ -44,332 +40,333 @@ header{
 }
 
 .logo i{
-    font-size:30px;
-    color:#d4a373;
+    color:#3b82f6;
+    font-size:28px;
 }
 
 .logo h2{
-    color:#fff;
+    color:#3b82f6;
 }
 
-nav{
+nav ul{
     display:flex;
-    gap:30px;
+    list-style:none;
+    gap:35px;
 }
 
-nav a{
-    color:white;
+nav ul li a{
     text-decoration:none;
+    color:#444;
+    font-weight:500;
     transition:.3s;
 }
 
-nav a:hover{
-    color:#d4a373;
+nav ul li a:hover{
+    color:#3b82f6;
 }
 
-.header-btn button{
-    padding:12px 25px;
+#darkMode{
+    width:45px;
+    height:45px;
     border:none;
-    border-radius:30px;
-    background:#d4a373;
-    color:white;
+    border-radius:50%;
     cursor:pointer;
-    transition:.3s;
+    background:#3b82f6;
+    color:white;
+    font-size:18px;
 }
 
-.header-btn button:hover{
-    background:#b5835a;
-}
-
-/* ==========================
+/* ===========================
    HERO
-========================== */
+=========================== */
 
 .hero{
-    height:100vh;
-    background:url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80");
-    background-size:cover;
-    background-position:center;
+    min-height:100vh;
     display:flex;
-    justify-content:center;
+    justify-content:space-between;
     align-items:center;
-    position:relative;
+    padding:120px 8% 50px;
+    gap:50px;
 }
 
-.overlay{
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,.55);
+.hero-text{
+    flex:1;
 }
 
-.hero-content{
-    position:relative;
-    text-align:center;
-    color:white;
-    max-width:700px;
-    padding:20px;
-}
-
-.hero-content h1{
-    font-size:60px;
+.hero-text h1{
+    font-size:55px;
+    line-height:1.2;
     margin-bottom:20px;
 }
 
-.hero-content p{
+.hero-text p{
     font-size:18px;
+    color:#666;
+    line-height:30px;
     margin-bottom:30px;
 }
 
-.hero-content button{
+.hero button{
     padding:15px 35px;
     border:none;
-    border-radius:30px;
-    background:#d4a373;
+    border-radius:50px;
+    background:#3b82f6;
     color:white;
     cursor:pointer;
-    font-size:16px;
+    font-size:17px;
     transition:.3s;
 }
 
-.hero-content button:hover{
-    transform:translateY(-4px);
-    background:#b5835a;
+.hero button:hover{
+    transform:translateY(-5px);
 }
 
-/* ==========================
-   ABOUT
-========================== */
-
-.about{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:50px;
-    padding:100px 70px;
-    flex-wrap:wrap;
-}
-
-.about-image img{
-    width:450px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
-}
-
-.about-text{
+.hero-image{
     flex:1;
-    min-width:300px;
-}
-
-.about-text h2{
-    font-size:38px;
-    color:#6f4e37;
-    margin-bottom:20px;
-}
-
-.about-text p{
-    line-height:1.8;
-    margin-bottom:15px;
-}
-
-/* ==========================
-   MENU
-========================== */
-
-.menu{
-    padding:80px 70px;
-    background:#fff;
-}
-
-.menu h2{
     text-align:center;
-    font-size:38px;
-    margin-bottom:50px;
-    color:#6f4e37;
 }
 
-.menu-container{
+.hero-image img{
+    width:100%;
+    max-width:550px;
+}
+
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.dashboard{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:30px;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:60px 8%;
 }
 
 .card{
     background:white;
     border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-    transition:.3s;
+    padding:35px;
     text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.3s;
 }
 
 .card:hover{
     transform:translateY(-8px);
 }
 
-.card img{
-    width:100%;
-    height:250px;
-    object-fit:cover;
-}
-
-.card h3{
-    margin-top:20px;
+.card h2{
+    font-size:38px;
+    color:#3b82f6;
 }
 
 .card p{
-    margin:15px 0;
-    color:#777;
+    margin-top:10px;
+    color:#666;
 }
 
-.card button{
-    margin-bottom:20px;
-    padding:12px 25px;
-    border:none;
-    border-radius:30px;
-    background:#d4a373;
-    color:white;
-    cursor:pointer;
+/* ===========================
+   SECTION
+=========================== */
+
+section{
+    padding:70px 8%;
 }
 
-.card button:hover{
-    background:#b5835a;
-}
-
-/* ==========================
-   GALLERY
-========================== */
-
-.gallery{
-    padding:80px 70px;
-}
-
-.gallery h2{
-    text-align:center;
-    margin-bottom:40px;
-    color:#6f4e37;
-    font-size:38px;
-}
-
-.gallery-container{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.gallery-container img{
-    width:100%;
-    height:250px;
-    object-fit:cover;
-    border-radius:15px;
-    transition:.3s;
-}
-
-.gallery-container img:hover{
-    transform:scale(1.05);
-}
-
-/* ==========================
-   CONTACT
-========================== */
-
-.contact{
-    background:#fff;
-    padding:80px 70px;
-}
-
-.contact h2{
-    text-align:center;
+section h1{
     margin-bottom:30px;
-    color:#6f4e37;
+    font-size:34px;
+    color:#222;
 }
 
-form{
-    max-width:600px;
-    margin:auto;
+/* ===========================
+   FORM
+=========================== */
+
+.form{
     display:flex;
-    flex-direction:column;
-    gap:20px;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
 }
 
-form input,
-form textarea{
+.form input{
+    flex:1;
+    min-width:200px;
     padding:15px;
-    border:1px solid #ddd;
     border-radius:10px;
+    border:1px solid #ddd;
     outline:none;
 }
 
-form button{
-    padding:15px;
-    border:none;
-    border-radius:30px;
-    background:#d4a373;
+.form button{
+    padding:15px 30px;
+    background:#3b82f6;
     color:white;
+    border:none;
+    border-radius:10px;
     cursor:pointer;
 }
 
-form button:hover{
-    background:#b5835a;
+.form button:hover{
+    background:#2563eb;
 }
 
-/* ==========================
+/* ===========================
+   LIST
+=========================== */
+
+#destinationList div,
+#scheduleList div,
+#budgetList div,
+#checklistList div{
+
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* ===========================
+   NOTE
+=========================== */
+
+textarea{
+
+    width:100%;
+    border:none;
+    border-radius:15px;
+    padding:20px;
+    font-size:16px;
+    resize:none;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+#notes button{
+
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    background:#3b82f6;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+
+}
+
+/* ===========================
    FOOTER
-========================== */
+=========================== */
 
 footer{
-    background:#3e2723;
+
+    background:#3b82f6;
     color:white;
     text-align:center;
-    padding:40px 20px;
+    padding:30px;
+    margin-top:80px;
+
 }
 
-.social{
-    margin:20px 0;
+/* ===========================
+   DARK MODE
+=========================== */
+
+.dark{
+
+    background:#111827;
+    color:white;
+
 }
 
-.social i{
-    margin:0 10px;
-    font-size:22px;
-    cursor:pointer;
-    transition:.3s;
+.dark nav{
+
+    background:#1f2937;
+
 }
 
-.social i:hover{
-    color:#d4a373;
+.dark .card,
+.dark #destinationList div,
+.dark #scheduleList div,
+.dark #budgetList div,
+.dark #checklistList div,
+.dark textarea{
+
+    background:#1f2937;
+    color:white;
+
 }
 
-/* ==========================
+.dark input{
+
+    background:#374151;
+    color:white;
+    border:none;
+
+}
+
+.dark section h1,
+.dark p,
+.dark h2{
+
+    color:white;
+
+}
+
+/* ===========================
    RESPONSIVE
-========================== */
+=========================== */
 
 @media(max-width:900px){
 
-header{
-    padding:20px;
-    flex-wrap:wrap;
-    height:auto;
-}
-
 nav{
-    display:none;
+
+    flex-direction:column;
+    height:auto;
+    padding:20px;
+
 }
 
-.hero-content h1{
-    font-size:42px;
+nav ul{
+
+    flex-wrap:wrap;
+    justify-content:center;
+    margin:20px 0;
+
 }
 
-.about{
-    padding:80px 20px;
+.hero{
+
+    flex-direction:column-reverse;
+    text-align:center;
+
 }
 
-.about-image img{
-    width:100%;
+.hero-text h1{
+
+    font-size:40px;
+
 }
 
-.menu,
-.gallery,
-.contact{
-    padding:70px 20px;
+.hero-image img{
+
+    max-width:350px;
+
 }
 
 }
